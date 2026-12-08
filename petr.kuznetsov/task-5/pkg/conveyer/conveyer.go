@@ -62,13 +62,15 @@ func (c *Conveyer) RegisterDecorator(fn func(context.Context, chan string, chan 
 }
 
 func (c *Conveyer) RegisterMultiplexer(fn func(context.Context, []chan string, chan string) error,
-	inputs []string, output string) {
+	inputs []string, output string,
+) {
 	ins, out := c.channelList(inputs), c.channel(output)
 	c.handlers = append(c.handlers, func(ctx context.Context) error { return fn(ctx, ins, out) })
 }
 
 func (c *Conveyer) RegisterSeparator(fn func(context.Context, chan string, []chan string) error,
-	input string, outputs []string) {
+	input string, outputs []string,
+) {
 	in, outs := c.channel(input), c.channelList(outputs)
 	c.handlers = append(c.handlers, func(ctx context.Context) error { return fn(ctx, in, outs) })
 }
